@@ -1,0 +1,181 @@
+site_name: "C++ CP & DSA Cheatsheet"
+site_description: "A comprehensive C++17 reference for competitive programming — from language fundamentals to CF Grandmaster-level algorithms."
+site_author: "Tejas Nasa"
+site_url: "https://cppsheet.tejasnasa.me"
+
+repo_name: "cpp-cheatsheet"
+repo_url: "https://github.com/tejasnasa/cpp-cheatsheet"
+edit_uri: "edit/main/docs/"
+
+copyright: "Built with ❤️ for competitive programmers"
+
+# ─── Theme ────────────────────────────────────────────────────────────────────
+theme:
+  name: material
+  language: en
+  favicon: "assets/favicon.ico"
+
+  palette:
+    - scheme: slate
+      primary: deep purple
+      accent: cyan
+      toggle:
+        icon: material/weather-sunny
+        name: "Switch to light mode"
+    - scheme: default
+      primary: deep purple
+      accent: cyan
+      toggle:
+        icon: material/weather-night
+        name: "Switch to dark mode"
+
+  font:
+    text: "Inter"
+    code: "JetBrains Mono"
+
+  icon:
+    logo: material/code-braces
+    repo: fontawesome/brands/github
+    admonition:
+      note: octicons/info-16
+      tip: octicons/light-bulb-16
+      warning: octicons/alert-16
+      danger: octicons/zap-16
+
+  features:
+    - navigation.sections          # expandable sidebar sections
+    - navigation.expand            # auto-expand active section
+    - navigation.path              # breadcrumb trail
+    - navigation.top               # back-to-top button
+    - navigation.footer            # prev/next page links
+    - navigation.indexes           # section index pages
+    - toc.follow                   # right-side TOC highlights active heading
+    - search.highlight             # highlight search terms in page
+    - search.suggest               # search autocomplete
+    - search.share                 # shareable search links
+    - content.code.copy            # one-click copy button on code blocks
+    - content.code.annotate        # code annotations
+    - content.tabs.link            # synced tab groups
+    - content.tooltips             # hover tooltips
+
+# ─── Extensions ───────────────────────────────────────────────────────────────
+markdown_extensions:
+  # Code blocks with syntax highlighting, line numbers, copy button
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.inlinehilite
+
+  # Math (MathJax for Big-O, geometry formulas, etc.)
+  - pymdownx.arithmatex:
+      generic: true
+
+  # Admonitions: !!! note, !!! tip, !!! warning, !!! danger
+  - admonition
+  - pymdownx.details
+
+  # Tabbed content (iterative vs recursive side-by-side)
+  - pymdownx.tabbed:
+      alternate_style: true
+
+  # Emoji and icons
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+  # Text formatting
+  - pymdownx.mark          # ==highlight==
+  - pymdownx.critic        # {--del--} {++ins++}
+  - pymdownx.tilde         # ~~strikethrough~~, H~2~O
+  - pymdownx.caret         # ^superscript^, ^^insert^^
+  - pymdownx.smartsymbols  # (tm), (c), arrows
+
+  # Keys: ++ctrl+c++
+  - pymdownx.keys
+
+  # Task lists
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+  # Table of contents & standard extensions
+  - toc:
+      permalink: "¶"
+      toc_depth: 3
+  - tables
+  - attr_list
+  - md_in_html
+  - def_list
+  - abbr
+  - footnotes
+  - meta
+
+# ─── Plugins ──────────────────────────────────────────────────────────────────
+plugins:
+  - search:
+      lang: en
+      separator: '[\s\-\._]+'
+  - minify:
+      minify_html: true
+
+# ─── Extra (MathJax CDN) ──────────────────────────────────────────────────────
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+extra_css:
+  - stylesheets/extra.css
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: "https://github.com/tejasnasa/cpp-cheatsheet"
+      name: "GitHub"
+  analytics:
+    provider: google
+    property: G-XXXXXXXXXX
+  generator: false   # remove "Made with Material for MkDocs" footer
+
+# ─── Navigation ───────────────────────────────────────────────────────────────
+nav:
+  - Home: index.md
+
+  - Resources: resources.md
+
+  - "T1 · Foundations":
+    - "01 · Language Fundamentals":    01-language-fundamentals.md
+    - "02 · STL Containers":           02-stl-containers.md
+    - "03 · STL Algorithms & Utils":   03-stl-algorithms-utilities.md
+    - "04 · Sorting Algorithms":       04-sorting-algorithms.md
+    - "05 · Searching Algorithms":     05-searching-algorithms.md
+    - "06 · Recursion, Backtracking & D&C": 06-recursion-backtracking-dnc.md
+
+  - "T2 · Core DSA":
+    - "07 · Linked Lists":             07-linked-lists.md
+    - "08 · Stacks, Queues & Deques":  08-stacks-queues-deques.md
+    - "09 · Trees & BST":              09-trees-bst.md
+    - "11 · Graphs Basics":            11-graphs-basics.md
+    - "14 · Greedy Algorithms":        14-greedy-algorithms.md
+    - "19 · Bit Manipulation":         19-bit-manipulation.md
+
+  - "T3 · Advanced":
+    - "10 · Advanced Trees":           10-advanced-trees.md
+    - "12 · Graphs — Shortest Paths":  12-graphs-shortest-paths.md
+    - "13 · Graphs — Advanced":        13-graphs-advanced.md
+    - "15 · Dynamic Programming":      15-dynamic-programming.md
+    - "18 · Advanced Data Structures": 18-advanced-data-structures.md
+
+  - "T4 · CP Competitive":
+    - "16 · Number Theory & Math":     16-number-theory-math.md
+    - "17 · String Algorithms":        17-string-algorithms.md
+    - "21 · Game Theory":              21-game-theory.md
+
+  - "T5 · Elite (2000+)":
+    - "20 · Geometry":                 20-geometry.md
+    - "22 · CP Tricks & Templates":    22-cp-tricks-templates.md
+    - "23 · C++20/23 Features":        23-cpp20-cpp23-features.md
